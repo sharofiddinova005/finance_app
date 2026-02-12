@@ -1,0 +1,78 @@
+{% extends 'finance/base.html' %}
+{% block content %}
+
+<h2 style="text-align:center; margin-bottom:20px;">Kirim va Chiqim Diagrammasi</h2>
+<!-- ACTION BUTTONS -->
+<div style="display:flex; gap:15px; justify-content:center; margin-bottom:25px;">
+    <a href="{% url 'finance:add_income' %}"
+       style="background:#28a745; color:white; padding:10px 20px; border-radius:8px; text-decoration:none;">
+        + Kirim qo‘shish
+    </a>
+
+    <a href="{% url 'finance:add_expense' %}"
+       style="background:#dc3545; color:white; padding:10px 20px; border-radius:8px; text-decoration:none;">
+        - Chiqim qo‘shish
+    </a>
+
+    <a href="{% url 'finance:transfer' %}"
+       style="background:#007bff; color:white; padding:10px 20px; border-radius:8px; text-decoration:none;">
+        ⇄ O‘tkazma
+    </a>
+
+    <a href="{% url 'finance:support' %}"
+       style="background:#6f42c1; color:white; padding:10px 20px; border-radius:8px; text-decoration:none;">
+        Support
+    </a>
+</div>
+
+
+<!-- Wallet balanslari -->
+<div class="row" style="display:flex; gap:20px; margin-bottom:30px;">
+    <div class="card" style="flex:1; text-align:center;">NAQT PUL<br><b>{{ cash_sum|default:0 }} UZS</b></div>
+    <div class="card" style="flex:1; text-align:center;">UZCARD<br><b>{{ uzcard_sum|default:0 }} UZS</b></div>
+    <div class="card" style="flex:1; text-align:center;">HUMO<br><b>{{ humo_sum|default:0 }} UZS</b></div>
+    <div class="card" style="flex:1; text-align:center;">VISA<br><b>{{ visa_sum|default:0 }} UZS</b></div>
+</div>
+
+<!-- Diagramma -->
+<div class="card" style="padding:20px;">
+    <canvas id="incomeExpenseChart" style="height:400px;"></canvas>
+</div>
+
+<script>
+const ctx = document.getElementById('incomeExpenseChart').getContext('2d');
+const chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ labels|safe }},
+        datasets: [
+            {
+                label: 'Kirim',
+                data: {{ daily_income|safe }},
+                borderColor: '#28a745',
+                backgroundColor: 'rgba(40,167,69,0.1)',
+                fill: true,
+                tension: 0.4
+            },
+            {
+                label: 'Chiqim',
+                data: {{ daily_expense|safe }},
+                borderColor: '#dc3545',
+                backgroundColor: 'rgba(220,53,69,0.1)',
+                fill: true,
+                tension: 0.4
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+</script>
+
+{% endblock %}
+

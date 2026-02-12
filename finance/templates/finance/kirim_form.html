@@ -1,0 +1,32 @@
+{% extends "finance/base.html" %}
+
+{% block content %}
+<h2>Kirim qo'shish</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <label for="id_wallet">Wallet:</label>
+        {{ form.wallet }}
+    </div>
+    <div>
+        <label for="id_category">Kategoriya:</label>
+        {{ form.category }}
+    </div>
+    <div>
+        <label for="id_amount_sum">Sum:</label>
+        {{ form.amount_sum }}
+    </div>
+    <div>
+        <label for="id_amount_usd">USD:</label>
+        {{ form.amount_usd }}
+    </div>
+    <div>
+        <label for="id_currency">Valyuta:</label>
+        {{ form.currency }}
+    </div>
+    <button type="submit">Saqlash</button>
+</form>
+
+<a href="{% url 'finance:dashboard' %}">Orqaga</a>
+{% endblock %}

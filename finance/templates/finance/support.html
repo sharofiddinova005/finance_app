@@ -1,0 +1,35 @@
+{% extends 'finance/base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Support / Yordam</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Xabar yuborish</button>
+    </form>
+</div>
+
+<br>
+
+<div class="card">
+    <h3>Yuborilgan xabarlar</h3>
+
+    {% if messages %}
+        <ul>
+            {% for msg in messages %}
+                <li>
+                    <b>{{ msg.created_at }}</b> — {{ msg.message }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Hozircha xabar yo‘q</p>
+    {% endif %}
+</div>
+
+{% endblock %}
+
